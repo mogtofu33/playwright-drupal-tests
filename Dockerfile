@@ -7,7 +7,10 @@ FROM drupalci/php-8.5-ubuntu-apache:production
 # browsers below no longer match and every CI job re-downloads them.
 #
 # Keep in sync with the consuming project's lockfile, and bump both together.
+# The image is published under this version as its tag.
 ARG PLAYWRIGHT_VERSION=1.66.1
+# Read by the consuming CI to fail fast when its lockfile and this image drift.
+ENV PLAYWRIGHT_IMAGE_VERSION=${PLAYWRIGHT_VERSION}
 
 RUN curl -fsSL https://dl.yarnpkg.com/debian/pubkey.gpg -o /usr/share/keyrings/yarn-keyring.asc \
     && echo "deb [signed-by=/usr/share/keyrings/yarn-keyring.asc] https://dl.yarnpkg.com/debian/ stable main" | tee /etc/apt/sources.list.d/yarn.list

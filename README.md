@@ -1,11 +1,11 @@
 # Playwright Drupal tests
 
-[![Publish Docker image](https://github.com/DevDrupal33/playwright-drupal-tests/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/DevDrupal33/playwright-drupal-tests/actions/workflows/docker-publish.yml)
+[![Publish Docker image](https://github.com/mogtofu33/playwright-drupal-tests/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/mogtofu33/playwright-drupal-tests/actions/workflows/docker-publish.yml)
 
 CI image for running Playwright end to end tests against Drupal, based on
 `drupalci/php-8.4-ubuntu-apache`.
 
-`ghcr.io/devdrupal33/playwright-drupal-tests`
+`ghcr.io/mogtofu33/playwright-drupal-tests`
 
 ## What it provides
 
@@ -25,20 +25,18 @@ baked in. Playwright pins browser builds per version, so if a project's
 lockfile moves ahead of this image, `npx playwright install` finds no matching
 revision and downloads a few hundred MB in every job, silently.
 
-So: bump `PLAYWRIGHT_VERSION` and the project's lockfile together.
+So: bump `PLAYWRIGHT_VERSION` and the project's lockfile together. The image
+sets `PLAYWRIGHT_IMAGE_VERSION` to the version it bakes: a consuming job
+compares it with `npx playwright --version` and fails on a mismatch, instead of
+downloading quietly.
 
 ## Tags
 
-`main` and `nightly` move. The weekly rebuild picks up base image updates, which
-is the point, but it means a pipeline pinned to a moving tag can change
-underneath itself between two runs of the same commit.
-
-For CI, pin an immutable reference and upgrade deliberately:
+Each push to `main` publishes the image under the Playwright version it bakes.
+Pin that tag in CI, and bump it with the lockfile:
 
 | Tag | Moves | Use for |
 |---|---|---|
+| `<playwright version>`, e.g. `1.66.1` | only on a rebuild of the same version | CI |
 | `main` | every push to main | local experiments |
-| `nightly` | weekly | local experiments |
-| `sha-<commit>` | never | CI |
-| `<YYYYMMDD>` | never | CI |
-| `@sha256:<digest>` | never | CI, strongest |
+| `sha-<commit>` | never | reproducing an old run |
