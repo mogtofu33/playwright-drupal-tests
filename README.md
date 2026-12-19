@@ -3,7 +3,7 @@
 [![Publish Docker image](https://github.com/mogtofu33/playwright-drupal-tests/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/mogtofu33/playwright-drupal-tests/actions/workflows/docker-publish.yml)
 
 CI image for running Playwright end to end tests against Drupal, based on
-`drupalci/php-8.4-ubuntu-apache`.
+`drupalci/php-8.5-ubuntu-apache`.
 
 `ghcr.io/mogtofu33/playwright-drupal-tests`
 
